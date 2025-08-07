@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chatbot PMB - Universitas Muhammadiyah Makassar</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        /* background: linear-gradient(135deg, #f4f4f4 0%, #8133cf 100%); */
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+      .container {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 800px;
+        height: 80vh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }      .header {
+        background: linear-gradient(135deg, #4f46e5, #7c3aed);
+        color: white;
+        padding: 20px;
+        text-align: center;
+        position: relative;
+      }
+      .header h1 {
+        margin-bottom: 5px;
+        font-size: 1.8rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+      .header-logo {
+        width: 40px;
+        height: 40px;
+        object-fit: contain;
+      }
+      .header p {
+        opacity: 0.9;
+        font-size: 0.9rem;
+      }
+      .chat-container {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      .messages {
+        flex: 1;
+        overflow-y: auto;
+        padding: 20px;
+        background: #f8fafc;
+      }
+      .message {
+        margin-bottom: 15px;
+        padding: 12px 16px;
+        border-radius: 18px;
+        max-width: 80%;
+        word-wrap: break-word;
+        animation: fadeIn 0.3s ease-in;
+      }
+      .user-message {
+        background: #4f46e5;
+        color: white;
+        margin-left: auto;
+      }
+      .bot-message {
+        background: white;
+        color: #374151;
+        border: 1px solid #e5e7eb;
+        margin-right: auto;
+      }
+      .input-container {
+        padding: 20px;
+        background: white;
+        border-top: 1px solid #e5e7eb;
+      }
+      .input-group {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 15px;
+      }
+      .message-input {
+        flex: 1;
+        padding: 12px 16px;
+        border: 2px solid #e5e7eb;
+        border-radius: 25px;
+        outline: none;
+        font-size: 14px;
+        transition: border-color 0.3s;
+      }
+      .message-input:focus {
+        border-color: #4f46e5;
+      }
+      .send-btn {
+        padding: 12px 24px;
+        background: #4f46e5;
+        color: white;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: background-color 0.3s;
+      }
+      .send-btn:hover:not(:disabled) {
+        background: #4338ca;
+      }
+      .send-btn:disabled {
+        background: #9ca3af;
+        cursor: not-allowed;
+      }
+      .settings {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+      .setting-group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .setting-group label {
+        font-size: 12px;
+        color: #6b7280;
+        font-weight: 500;
+      }
+      .setting-input {
+        width: 80px;
+        padding: 4px 8px;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        font-size: 12px;
+      }
+      .typing-indicator {
+        display: none;
+        padding: 12px 16px;
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 18px;
+        max-width: 80px;
+        margin-bottom: 15px;
+      }
+      .typing-dots {
+        display: flex;
+        gap: 4px;
+      }
+      .typing-dots span {
+        width: 8px;
+        height: 8px;
+        background: #9ca3af;
+        border-radius: 50%;
+        animation: typing 1.4s infinite;
+      }
+      .typing-dots span:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .typing-dots span:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+      @keyframes typing {
+        0%,
+        60%,
+        100% {
+          transform: translateY(0);
+        }
+        30% {
+          transform: translateY(-10px);
+        }
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .error-message {
+        background: #fef2f2;
+        color: #dc2626;
+        border: 1px solid #fecaca;
+      }
+      /* Markdown formatting styles */
+      .message strong {
+        font-weight: 700;
+        color: inherit;
+      }
+
+      .message em {
+        font-style: italic;
+        color: inherit;
+      }
+
+      .message ul {
+        margin: 8px 0;
+        padding-left: 20px;
+        list-style-type: disc;
+      }
+
+      .message ol {
+        margin: 8px 0;
+        padding-left: 20px;
+        list-style-type: decimal;
+      }
+
+      .message li {
+        margin: 4px 0;
+        line-height: 1.4;
+      }
+
+      .message p {
+        margin: 8px 0;
+      }
+
+      .message p:first-child {
+        margin-top: 0;
+      }
+
+      .message p:last-child {
+        margin-bottom: 0;
+      }
+
+      .message br {
+        line-height: 1.6;
+      }
+
+      .message p:last-child {
+        margin-bottom: 0;
+      }
+      .quick-btn {
+        background: #fff;
+        color: #4f46e5;
+        border: 1px solid #c7d2fe;
+        border-radius: 20px;
+        padding: 8px 18px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.2s, color 0.2s, border 0.2s;
+        box-shadow: 0 2px 8px rgba(79, 70, 229, 0.04);
+        white-space: nowrap;
+      }
+      .quick-btn:hover {
+        background: #4f46e5;
+        color: #fff;
+        border: 1px solid #6366f1;
+      }
+      .quick-questions-scroll {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .quick-questions-scroll::-webkit-scrollbar {
+        display: none;
+      }
+      @media (max-width: 900px) {
+        .container {
+          max-width: 98vw;
+          height: 95vh;
+        }
+        .messages {
+          padding: 10px;
+        }
+        .input-container {
+          padding: 10px;
+        }
+      }
+      @media (max-width: 600px) {
+        .container {
+          height: 100vh;
+          margin: 0;
+          border-radius: 0;
+        }
+        .header {
+          padding: 12px 6px;
+        }
+        .header h1 {
+          font-size: 1.2rem;
+          gap: 8px;
+        }
+        .header-logo {
+          width: 32px;
+          height: 32px;
+        }        .header p {
+          font-size: 0.8rem;
+        }
+        .messages {
+          padding: 6px;
+        }
+        .input-container {
+          padding: 6px;
+        }
+        .quick-btn {
+          font-size: 12px;
+          padding: 7px 10px;
+        }
+        .quick-questions-scroll {
+          gap: 4px;
+        }
+        .settings {
+          flex-direction: column;
+          gap: 8px;
+        }
+        .setting-group {
+          justify-content: space-between;
+        }
+      }
+      @media (max-width: 400px) {
+        .header h1 {
+          font-size: 1rem;
+          gap: 6px;
+        }
+        .header-logo {
+          width: 28px;
+          height: 28px;
+        }        .quick-btn {
+          font-size: 11px;
+          padding: 6px 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">      <div class="header">
+        <h1>
+          <img
+            src="https://cdn.discordapp.com/attachments/1282968922731188238/1398345800853094592/Logo-Universitas-Muhammadiyah-Makassar-Dianisa.com_.png?ex=68938702&is=68923582&hm=864d74e0cf41fac5b028b78b0e3cf2070b88252addd0ad27eca1e776bab6ebdf&"
+            alt="Logo Unismuh"
+            class="header-logo"
+          />
+          Chatbot PMB
+        </h1>
+        <p>
+          Chatbot PMB Unismuh Makassar – Siap membantu semua pertanyaanmu
+          seputar penerimaan mahasiswa baru!
+        </p>
+      </div>
+      <div class="chat-container">
+        <div class="messages" id="messages">
+          <div class="message bot-message">
+            Halo! Saya chatbot PMB yang siap membantu Anda. Silakan tanyakan apa
+            saja tentang penerimaan mahasiswa baru!
+          </div>
+        </div>
+        <div class="quick-questions-scroll" style="padding: 0 20px 10px 20px">
+          <button
+            class="quick-btn"
+            onclick="quickAsk('Apa saja syarat pendaftaran PMB?')"
+          >
+            Syarat Pendaftaran
+          </button>
+          <button
+            class="quick-btn"
+            onclick="quickAsk('Bagaimana cara daftar online PMB?')"
+          >
+            Cara Daftar Online
+          </button>
+          <button
+            class="quick-btn"
+            onclick="quickAsk('Berapa biaya kuliah di Unismuh?')"
+          >
+            Biaya Kuliah
+          </button>
+          <button
+            class="quick-btn"
+            onclick="quickAsk('Apa saja program studi yang tersedia?')"
+          >
+            Program Studi
+          </button>
+          <button
+            class="quick-btn"
+            onclick="quickAsk('Kapan jadwal pendaftaran dibuka?')"
+          >
+            Jadwal Pendaftaran
+          </button>
+        </div>
+        <div class="input-container">
+          <div class="input-group">
+            <input
+              type="text"
+              class="message-input"
+              id="messageInput"
+              placeholder="Ketik pesan Anda di sini..."
+              maxlength="500"
+            />
+            <button class="send-btn" id="sendBtn">Kirim</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      const messagesContainer = document.getElementById("messages");
+      const messageInput = document.getElementById("messageInput");
+      const sendBtn = document.getElementById("sendBtn");
+      const maxLengthInput = { value: 500 };
+      const temperatureInput = { value: 1 };
+      const topPInput = { value: 0.5 };
+
+      // Chat history management
+      const CHAT_HISTORY_KEY = "pmb_chat_history";
+      const MAX_HISTORY_LENGTH = 20; // Maximum number of messages to keep in history
+
+      // Create typing indicator
+      const typingIndicator = document.createElement("div");
+      typingIndicator.className = "typing-indicator";
+      typingIndicator.innerHTML = `<div class="typing-dots"><span></span><span></span><span></span></div>`;
+
+      // Load chat history from localStorage
+      function loadChatHistory() {
+        try {
+          const history = localStorage.getItem(CHAT_HISTORY_KEY);
+          return history ? JSON.parse(history) : [];
+        } catch (error) {
+          console.error("Error loading chat history:", error);
+          return [];
+        }
+      }
+
+      // Save chat history to localStorage
+      function saveChatHistory(history) {
+        try {
+          // Keep only the last MAX_HISTORY_LENGTH messages
+          const trimmedHistory = history.slice(-MAX_HISTORY_LENGTH);
+          localStorage.setItem(
+            CHAT_HISTORY_KEY,
+            JSON.stringify(trimmedHistory)
+          );
+        } catch (error) {
+          console.error("Error saving chat history:", error);
+        }
+      }
+
+      // Add message to history
+      function addToHistory(message, isUser) {
+        const history = loadChatHistory();
+        history.push({
+          content: message,
+          isUser: isUser,
+          timestamp: new Date().toISOString(),
+        });
+        saveChatHistory(history);
+      }
+
+      // Clear chat history
+      function clearChatHistory() {
+        localStorage.removeItem(CHAT_HISTORY_KEY);
+        // Keep only the initial bot message
+        messagesContainer.innerHTML = `
+          <div class="message bot-message">
+            Halo! Saya chatbot PMB yang siap membantu Anda. Silakan tanyakan apa
+            saja tentang penerimaan mahasiswa baru!
+          </div>
+        `;
+      }
+
+      // Load and display chat history on page load
+      function displayChatHistory() {
+        const history = loadChatHistory();
+
+        // Clear existing messages except initial message
+        const initialMessage = messagesContainer.querySelector(".bot-message");
+
+        if (history.length > 0) {
+          // If we have history, replace the initial message
+          messagesContainer.innerHTML = "";
+
+          history.forEach((msg) => {
+            addMessageToUI(msg.content, msg.isUser, false);
+          });
+        }
+      } // Parse markdown formatting for bold and italic
+      function parseMarkdown(text) {
+        // First, protect existing **bold** markers by replacing them temporarily
+        const boldPlaceholder = "___BOLD_PLACEHOLDER___";
+        text = text.replace(
+          /\*\*(.*?)\*\*/g,
+          boldPlaceholder + "$1" + boldPlaceholder
+        );
+
+        // Replace single *italic* with <em>italic</em>
+        text = text.replace(/\*([^*\n]+?)\*/g, "<em>$1</em>");
+
+        // Restore and convert **bold** placeholders to <strong>
+        text = text.replace(
+          new RegExp(boldPlaceholder + "(.*?)" + boldPlaceholder, "g"),
+          "<strong>$1</strong>"
+        );
+        // Replace numbered lists (1. item)
+        text = text.replace(/^\d+\.\s(.+)$/gm, "<li>$1</li>");
+        // Replace bullet points (- item or * item)
+        text = text.replace(/^[-*]\s(.+)$/gm, "<li>$1</li>");
+
+        return text;
+      }
+
+      // Add message to UI (separated from addMessage for history loading)
+      function addMessageToUI(content, isUser = false, isError = false) {
+        const messageDiv = document.createElement("div");
+        messageDiv.className = `message ${
+          isUser ? "user-message" : "bot-message"
+        }`;
+        if (isError) messageDiv.className += " error-message";
+
+        // For bot messages, parse markdown formatting
+        if (!isUser && !isError) {
+          messageDiv.innerHTML = parseMarkdown(content);
+        } else {
+          messageDiv.textContent = content;
+        }
+
+        messagesContainer.appendChild(messageDiv);
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+      }
+
+      function addMessage(content, isUser = false, isError = false) {
+        addMessageToUI(content, isUser, isError);
+
+        // Save to history (only for successful messages, not errors)
+        if (!isError) {
+          addToHistory(content, isUser);
+        }
+      }
+      function showTypingIndicator() {
+        messagesContainer.appendChild(typingIndicator);
+        typingIndicator.style.display = "block";
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+      }
+      function hideTypingIndicator() {
+        if (typingIndicator.parentNode)
+          typingIndicator.parentNode.removeChild(typingIndicator);
+        typingIndicator.style.display = "none";
+      }
+      async function sendMessage() {
+        const message = messageInput.value.trim();
+        if (!message) return;
+
+        addMessage(message, true);
+        messageInput.value = "";
+        sendBtn.disabled = true;
+        sendBtn.textContent = "Mengirim...";
+        showTypingIndicator();
+
+        try {
+          // Get chat history for context
+          const chatHistory = loadChatHistory();
+
+          const response = await fetch("/generate", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              prompt: message,
+              chat_history: chatHistory,
+              max_output_tokens: parseInt(maxLengthInput.value),
+              temperature: parseFloat(temperatureInput.value),
+              top_p: parseFloat(topPInput.value),
+            }),
+          });
+
+          const data = await response.json();
+          hideTypingIndicator();
+
+          if (response.ok && data.result) {
+            let resultText = data.result;
+            try {
+              const parsed = JSON.parse(resultText);
+              if (parsed && parsed.response) {
+                resultText = parsed.response;
+              }
+            } catch (e) {}
+            addMessage(resultText);
+          } else {
+            addMessage(
+              `Error: ${data.error || "Tidak ada balasan dari model."}`,
+              false,
+              true
+            );
+          }
+        } catch (error) {
+          hideTypingIndicator();
+          addMessage(`Network error: ${error.message}`, false, true);
+        } finally {
+          sendBtn.disabled = false;
+          sendBtn.textContent = "Kirim";
+          messageInput.focus();
+        }
+      }
+      function quickAsk(question) {
+        messageInput.value = question;
+        sendMessage();
+      }      // Initialize chat history on page load
+      function initializeChat() {
+        // Clear chat history on every page load/reload
+        clearChatHistory();
+        messageInput.focus();
+      }
+
+      sendBtn.addEventListener("click", sendMessage);
+      messageInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          sendMessage();
+        }
+      });
+
+      // Clear chat history when page loads/reloads
+      window.addEventListener("DOMContentLoaded", initializeChat);
+    </script>
+  </body>
+</html>

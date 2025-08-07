@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PMB Unismuh Makassar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        scroll-behavior: smooth;
+        height: 100vh;
+      }
+
+      .gradient-bg {
+        background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+      }
+
+      .bot-container {
+        transition: all 0.3s ease;
+        filter: drop-shadow(0 10px 15px rgba(59, 130, 246, 0.3));
+      }
+
+      .bot-container:hover {
+        transform: translateY(-5px);
+        filter: drop-shadow(0 15px 20px rgba(59, 130, 246, 0.4));
+      }
+
+      .feature-card {
+        transition: all 0.3s ease;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(59, 130, 246, 0.2);
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+        100% {
+          transform: translateY(0px);
+        }
+      }
+
+      .float-animation {
+        animation: float 3s ease-in-out infinite;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50">
+    <!-- Floating Chatbot Icon -->
+    <a
+      href="/chatbot"
+      class="fixed bottom-8 right-8 z-50 bg-blue-600 text-white w-16 h-16 rounded-full flex items-center justify-center shadow-lg hover:bg-blue-700 transition-all duration-300 hover:scale-110 float-animation"
+    >
+      <img
+        src="https://openclipart.org/download/307415/1538298822.svg"
+        width="40"
+        height="40"
+        alt="Chatbot"
+        class="w-12 h-12 rounded-full p-2 border-2 border-white bg-white bg-opacity-80 transition-transform duration-300 hover:scale-110"
+        style="box-shadow: 0 2px 8px rgba(59, 130, 246, 0.15)"
+      />
+    </a>
+    <!-- Header -->
+    <header
+      class="gradient-bg text-white w-full min-h-screen flex items-center"
+    >
+      <div
+        class="max-w-screen-xl mx-auto px-4 py-12 lg:py-24 flex flex-col lg:flex-row items-center justify-between w-full"
+      >
+        <div
+          class="flex flex-col items-start lg:w-1/2 mt-[-140px]"
+          style="margin-left: 15px"
+        >
+          <span class="text-3xl lg:text-5xl font-bold mb-2"
+            >PMB <span class="text-blue-300">Unismuh Makassar</span></span
+          >
+          <h1 class="text-2xl lg:text-4xl font-semibold leading-tight mb-4">
+            Penerimaan Mahasiswa Baru TA 2025/2026
+          </h1>
+          <p class="text-lg lg:text-2xl text-blue-200 mb-8">
+            Daftar dan raih masa depan bersama Universitas Muhammadiyah
+            Makassar. Dapatkan info syarat, jadwal, biaya, dan program studi
+            langsung dari chatbot PMB!
+          </p>
+          <div class="flex space-x-4 mb-4">
+            <a
+              href="#daftar"
+              class="border-2 border-white text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700 transition"
+              >Daftar Sekarang</a
+            >
+          </div>
+        </div>
+        <div class="flex justify-center items-center lg:w-1/2 mt-8 lg:mt-0">
+          <div
+            class="bg-white bg-opacity-20 rounded-3xl shadow-xl p-4 flex justify-center items-center"
+          >
+            <img
+              src="https://www.pmb.unismuh.ac.id/wp-content/uploads/2024/11/mahasiswa_unismuh_white-1.png"
+              alt="Mahasiswa Unismuh Makassar"
+              class="w-48 h-auto lg:w-80 rounded-2xl object-contain drop-shadow-xl"
+              style="max-width: 320px"
+            />
+          </div>
+        </div>
+      </div>
+    </header>
+  </body>
+</html>

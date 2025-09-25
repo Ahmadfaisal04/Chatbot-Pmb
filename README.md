@@ -10,6 +10,14 @@ Aplikasi chatbot penerimaan mahasiswa baru (PMB) Unismuh Makassar berbasis Flask
 - Floating chatbot icon
 - Responsif untuk desktop dan mobile
 
+### Tampilan Awal
+![Tampilan Awal](https://res.cloudinary.com/dfauictqz/image/upload/v1758806403/Screenshot_188_dn9lji.png)  
+Halaman landing page dengan desain modern untuk penerimaan mahasiswa baru.
+
+### Tampilan Chat
+![Tampilan Chat](https://res.cloudinary.com/dfauictqz/image/upload/v1758806400/Screenshot_189_boc0bo.png)  
+UI chatbot dengan bubble chat interaktif dan quick questions.
+
 ## Struktur Project
 
 ```
